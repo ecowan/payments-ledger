@@ -1,0 +1,36 @@
+[project]
+name = "payments-ledger"
+version = "0.3.1"
+description = "Double-entry ledger service for internal payment settlement."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "common-utils @ git+https://github.com/ecowan/common-utils.git@cursor.dev/6c63ccc",
+    "risk-scoring @ git+https://github.com/ecowan/risk-scoring.git@cursor.dev/8d39478",
+    "requests>=2.32.0",
+    "pydantic>=2.0",
+    "python-dateutil>=2.9.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "flake8>=7.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ledger"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = ["E203", "W503"]
