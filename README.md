@@ -5,8 +5,9 @@ Double-entry ledger service for internal payment settlement.
 ## Development
 
 ```
-make install
-make test
+just install
+just test
+just lint
 ```
 
-Runs on Python 3.11.
+Runs on Python 3.14.
