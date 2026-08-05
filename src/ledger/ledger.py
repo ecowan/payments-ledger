@@ -1,15 +1,14 @@
-from datetime import datetime
-from pydantic import BaseModel
+from datetime import UTC, datetime
+
+from pydantic import BaseModel, ConfigDict
 
 
 class Entry(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
     account: str
     amount: int  # cents
-    ts: datetime = None
-
-    class Config:
-        # pydantic v1 style config
-        allow_mutation = False
+    ts: datetime | None = None
 
 
 class Ledger:
@@ -17,8 +16,7 @@ class Ledger:
         self._entries = []
 
     def post(self, account, amount):
-        # utcnow() is deprecated on 3.12+ and slated for removal — real upgrade work
-        entry = Entry(account=account, amount=amount, ts=datetime.utcnow())
+        entry = Entry(account=account, amount=amount, ts=datetime.now(UTC))
         self._entries.append(entry)
         return entry
 

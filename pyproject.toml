@@ -1,0 +1,36 @@
+[project]
+name = "payments-ledger"
+version = "0.3.1"
+description = "payments-ledger — standardized Python service."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "common-utils @ git+https://github.com/ecowan/common-utils.git@cursor.dev/03765aa",
+    "risk-scoring @ git+https://github.com/ecowan/risk-scoring.git@cursor.dev/ce454e7",
+    "requests>=2.32",
+    "pydantic>=2.0",
+    "python-dateutil>=2.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ledger"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
